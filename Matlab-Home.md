@@ -5,20 +5,16 @@ This guide will help you interface the Dobot Magician arm with Matlab using a PC
 ![](https://user-images.githubusercontent.com/34223307/57910730-54530f80-78c9-11e9-8ae9-ee7d7b795557.png)
 
 
-
-## Option 1 Raspberry pi ##
+## Option 1 Raspberry Pi ##
 
 Go to
 https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionsForRaspberryPi3AndDobotRobot
 
+for instruction on how to set up the Raspberry Pi 3 and connect to Windows or Mac.
 
-for instruction on how to setup the raspberry pi 3 and connect to mac or windows
+## Option 2 UPboard ##
 
-## Option 2 UP board ##
-
-Note: that the software and packages are already installed on the UP boards
-
-therefore no installation on board required.
+Note: that the software and packages are already installed on the available UPboards, therefore no installation on board required.
 
 To connect upboard to mac or windows go to
 
@@ -30,13 +26,13 @@ To connect the Dobot robot to a native pc directly follow the instructions
 
 at https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionsForNativeLinux
 
-## Setting up matlab ##
+## Setting up Matlab ##
 
 Follow instructions at
 
 https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionHowToSetupMatlab
 
-to configure matlab with the Dobot Magician robot for mac, pc and linux
+to configure Matlab with the Dobot Magician robot for Windows, Mac, and Linux
 
 ## Matlab commands ##
 
@@ -44,4 +40,4 @@ Follow instructions at
 
 https://bitbucket.org/timym/dobot-robot-ros/wiki/MatlabCommands
 
-to use matlab to command the dobot robot
+to use Matlab to command the Dobot Magician robot
