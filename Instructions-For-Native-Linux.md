@@ -54,6 +54,12 @@ export ROS_MASTER_URI=http://localhost:11311
 ```
 source ~/.bashrc
 ```
+## Setting up udev rules
+
+```
+sudo cp -i  ~/catkin_ws/src/dobot_magician_driver/supporting/43-dobot_magician.rules /etc/udev/rules.d
+```
+
 
 ## Launching ros packages
 ```
