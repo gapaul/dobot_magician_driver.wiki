@@ -36,12 +36,11 @@ reader or a micro sd adapter.
 
 ![](media/cc5851ad1edb957690dfa9b90fbc8923.png)
 
-##Setting up raspberry pi
+## Setting up raspberry pi
 
 1.Remove sd card from host computer and insert into raspberry pi
 
-2.Connect the raspberry pi to monitor, university’s ethernet, keyboard and
-    mouse
+2.Connect the raspberry pi to monitor, ethernet, keyboard and mouse
 
 3.Attach power to raspberry pi
 
@@ -57,11 +56,9 @@ Login using user name *Ubuntu User* and password *ubuntu*
 
 2.
 ```
-#!Text
 sudo apt-get update && sudo apt-get upgrade
 ```
 ```
-#!Text
 cd ~/catkin_ws/src
 ```
 ```
@@ -93,32 +90,29 @@ export ROS_MASTER_URI=http://10.42.0.1:11311
 
 2.Y + enter
 
-
-
 ## Shutdown and disconnect the hdmi cable, mouse and keyboard
 
 
+## Connecting windows pc to raspberry pi via wifi
 
-##Connecting windows pc to raspberry pi via wifi##
+1. Click on network icon keep note of the ubiquityrobot wifi name
 
-1.Click on network icon keep note of the ubiquityrobot wifi name
-
-2.On host windows computer connect to ubiquityrobot wifi connection with wifi
+2. On host windows computer connect to ubiquityrobot wifi connection with wifi
     password *robotseverywhere*
 
 ![](media/e3b8833b96bdf279114c0ae23a45c696.png)
 
-3.Load putty
+3. Load putty
 
-4.Select SSH and type ip address 10.42.0.1 Ensure the port number is set to 22
+4. Select SSH and type ip address 10.42.0.1 Ensure the port number is set to 22
 
-5.Login as ubuntu
+5. Login as ubuntu
 
-6.Password ubuntu
+6. Password ubuntu
 
 ![](media/32ac15dc01d0e945aedb839c830376c7.png)
 
-7.In ssh terminal type
+7. In ssh terminal type
 ```
 roslaunch dobot_magician dobot_magician.launch
 ```
