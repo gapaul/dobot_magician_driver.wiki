@@ -42,7 +42,7 @@ savepath
 
 4.Type 'javaclasspath' in matlab. Check that the .jar file has been added to the STATIC JAVA PATH
 
-##LINUX
+## LINUX
 
 ***1.Edit or create javaclasspath.txt***
 
