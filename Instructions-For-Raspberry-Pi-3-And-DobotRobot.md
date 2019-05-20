@@ -72,7 +72,11 @@ catkin_make -j1
 ```
 source devel/setup.bash
 ```
+## Setting up udev rules
 
+```
+sudo cp -i  ~/catkin_ws/src/dobot_magician_driver/supporting/43-dobot_magician.rules /etc/udev/rules.d
+```
 
 ## Setting up raspberry pi roscore ip address
 
