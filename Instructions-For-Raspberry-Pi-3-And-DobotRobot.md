@@ -58,7 +58,7 @@ Login using user name *Ubuntu User* and password *ubuntu*
 sudo apt install libserial-dev
 
 ```
-3.
+3.Install dobot package
 ```
 sudo apt-get update && sudo apt-get upgrade
 ```
