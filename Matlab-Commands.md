@@ -30,17 +30,15 @@ rosinit('http://localhost:11311')
 Setup Variables
 
 ```
-dobot_cartesian_pos_client = rossvcclient('/dobot_magician/cart_pos');
-dobot_cartesian_pos_msg = rosmessage(dobot_cartesian_pos_client);
+cartsvc_ = rossvcclient('/dobot_magician/PTP/set_cartesian_pos');
+cartmsg_ = rosmessage(cartsvc_);
 ```
 
-Send robot to cartesian position (in metres)
+create and populate service request (all in metres)
 
 ```
-dobot_cartesian_pos_msg.Pos.X = 0.2;
-dobot_cartesian_pos_msg.Pos.Y = 0.1;
-dobot_cartesian_pos_msg.Pos.Z = -0.02;
-dobot_cartesian_pos_client.call(dobot_cartesian_pos_msg);
+cartmsg_.TargetPoints=[0.2,0.1,-0.02,0];
+cartsvc_.call(cartmsg_)
 ```
 
 
@@ -49,174 +47,61 @@ dobot_cartesian_pos_client.call(dobot_cartesian_pos_msg);
 Setup Variables
 
 ```
-dobot_joint_angles_client = rossvcclient('/dobot_magician/joint_angs')
-dobot_joint_angles_msg = rosmessage(dobot_joint_angles_client);
+jangsvc_ = rossvcclient('/dobot_magician/PTP/set_joint_angles');
+jangmsg_ = rosmessage(jangsvc_);
 ```
 
 Send robot to joint positions (in radians)
 
 ```
-dobot_joint_angles_msg.JointAngles = [-0.2, 0.8, 0.6, -0.4]; 
-dobot_joint_angles_client.call(dobot_joint_angles_msg);
+jangmsg_.TargetPoints = [ -0.2, 0.8, 0.6, -0.4 ];
+jangsvc_.call(jangmsg_);
 ```
 
-## Set the home position
+## set gripper
 
 Setup Variables
 
 ```
-dobot_home_client = rossvcclient('/dobot_magician/home')
-dobot_home_msg = rosmessage(dobot_home_client);
-```
-
-Send go home command
-
-```
-% set home cartesian postions
-homemsg_.Pos.X = 0.2;
-homemsg_.Pos.Y = 0.0;
-homemsg_.Pos.Z = 0.0;
-homesvc_.call(homemsg_);% send message
-```
-
-
-
-## Turn on the compressor
-
-Setup Variables
-
-```
-airsvc_ = rossvcclient('/dobot_magician/air');
-airmsg_ = rosmessage(airsvc_);
+grippersvc_ = rossvcclient('/dobot_magician/end_effector/set_gripper');
+grippermsg_ = rosmessage(grippersvc_);
 ```
 
 Send command to dobot
 
 ```
-airmsg_.CtrlEnable=1;% turn pump on
-airmsg_.Gripped=0;% 0 for compressor
-airsvc_.call(airmsg_);% send message
+grippermsg_.IsEndEffectorEnabled=1;
+grippermsg_.EndEffectorState=1;
+grippersvc_.call(grippermsg_);
 
 ```
-## Turn on the suction pump
+## set suction cup
 
 Setup Variables
 
 ```
-airsvc_ = rossvcclient('/dobot_magician/air');
-airmsg_ = rosmessage(airsvc_);
+suctioncupsvc_ = rossvcclient('/dobot_magician/end_effector/set_suction_cup');
+suctioncupmsg_ = rosmessage(suctioncup_);
 ```
-
-## Turn off the suction pump/compressor
-
-Setup Variables
-
-```
-airsvc_ = rossvcclient('/dobot_magician/air');
-airmsg_ = rosmessage(airsvc_);
-```
-
 
 Send command to dobot
 
 ```
-airmsg_.CtrlEnable=0;% turn pump off
-airmsg_.Gripped=1;% 1 or 0 works
-airsvc_.call(airmsg_);% send message
+suctioncupmsg_.IsEndEffectorEnabled=1;
+suctioncupmsg_.EndEffectorState=1;
+suctioncupsvc_.call(suctioncupmsg_);
 
 ```
-
 
 ## Create a subscriber to view the current state of each joint ##
 
 Setup Variables
 
 ```
-sub = rossubscriber('/dobot_magician/state');
+sub = rossubscriber('/dobot_magician/joint_states');
 pause(1);
 %receive and print latest state message
 disp 'Receiving and printing latest state message ...'
 statemsg_ = receive(sub,10); %timeout after 10 seconds
-% display dobot's states
-disp (statemsg_.Pos.X) %display position x
-disp (statemsg_.Pos.Y) %display position y
-disp (statemsg_.Pos.Z) %display position z
-disp (statemsg_.JointAngles) %display joint angles of arm
-disp (statemsg_.Pump) %display state of pump/air compressor
-
+disp (statemsg_.Position)
 ```
-
-## Turn the stepper motor on
-
-Setup Variables
-
-```
-steppersvc_ = rossvcclient('/dobot_magician/stepper');
-steppermsg_ = rosmessage(steppersvc_);
-```
-
-
-Send command to dobot
-
-```
-steppermsg_.StepperSel=0;% choose which peripheral output stepper is present at ie (0=stepper1 or 1=stepper2 port)
-steppermsg_.Speed=5000;% choose speed (pulses/sec) of stepper motor -ve values is clockwise, +ve values is counter clockwise 
-steppersvc_.call(steppermsg_);% send message
-
-```
-
-## Turn the stepper motor off##
-
-Setup Variables
-
-```
-steppersvc_ = rossvcclient('/dobot_magician/stepper');
-steppermsg_ = rosmessage(steppersvc_);
-```
-
-
-Send command to dobot
-
-```
-steppermsg_.Speed=0;% choose speed (pulses/sec) of stepper motor -ve values is clockwise, +ve values is counter clockwise 
-steppersvc_.call(steppermsg_);% send message
-
-```
-
-## Move conveyor belt at a certain distance
-
-Setup Variables
-
-```
-conveyorsvc_ = rossvcclient('/dobot_magician/conveyor');
-conveyormsg_ = rosmessage(conveyorsvc_);
-```
-
-
-Send command to dobot
-
-```
-conveyormsg_.StepperSel=0;% choose which peripheral output stepper is present at ie (0 is for stepper1 or 1 is for stepper2 port)
-conveyormsg_.Speed=-5000;% choose speed (pulses/sec) of conveyor belt stepper motor, -ve values is right and +ve values is left, min speed is -20000 pulses/sec and max speed is 20000 pulses/sec   
-conveyormsg_.Distance=100;% distance of travel in mm
-conveyorsvc_.call(conveyormsg_);% send message
-
-```
-## Move linear rail at a certain distance##
-Setup Variables
-```
-linear_rail_svc_ = rossvcclient('/dobot_magician/linear_rail');
-linear_rail_msg_ = rosmessage(linear_rail_svc_);
-```
-
-Send command to dobot
-
-```
-linear_rail_msg_.StepperSel=0;% choose which peripheral output stepper is present at ie (0 is for stepper1 or 1 is for stepper2 port)
-linear_rail_msg_.Speed=3000;% choose speed (pulses/sec) of conveyor belt stepper motor, -ve values is right and +ve values is left, min speed is -4000 pulses/sec and max speed is 4000 pulses/sec
-linear_rail_msg_.Distance=100;% distance of travel in mm
-linear_rail_svc_.call(linear_rail_msg_);% send message
-
-```
-
-
