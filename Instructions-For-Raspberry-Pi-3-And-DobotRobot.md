@@ -16,21 +16,21 @@ reader or a micro sd adapter.
 
 ![](media/aaddfa25296efdcfd79b7d0a0d223b56.jpg) ![](media/70ed07561c4dad1acf8a73a87332c969.jpg)
 
-1.Run balenaEtcher
+1. Run balenaEtcher
 
-2.Browse and select the ubiquity image
+2. Browse and select the ubiquity image
 
 ![](media/b879a16a1b944dabbdc0f7424df6b3d9.png) ![](media/8fc301d480df28f73b2e055441376ce4.png)
 
-3.Make sure the correct sd card is selected
+3. Make sure the correct sd card is selected
 
 ![](media/5ebbd6f1c1d58e3643711e15d802c3d0.png)
 
-4.Click flash and wait for the process to complete
+4. Click flash and wait for the process to complete
 
 ![](media/d6db4b5afb4372df56b0d5e7ff010b88.png)
 
-5.Download PuTTY at <https://www.putty.org/> and install
+5. Download PuTTY at <https://www.putty.org/> and install
 
 ![](media/cd4462ccccfe0f4b4aefd609e83ad253.png)
 
@@ -38,11 +38,11 @@ reader or a micro sd adapter.
 
 ## Setting up raspberry pi
 
-1.Remove sd card from host computer and insert into raspberry pi
+1. Remove sd card from host computer and insert into raspberry pi
 
-2.Connect the raspberry pi to monitor, ethernet, keyboard and mouse
+2. Connect the raspberry pi to monitor, ethernet, keyboard and mouse
 
-3.Attach power to raspberry pi
+3. Attach power to raspberry pi
 
 ![https://scontent.fcbr1-1.fna.fbcdn.net/v/t1.15752-9/57221278_837086896623882_6403948125559455744_n.jpg?_nc_cat=106&_nc_ht=scontent.fcbr1-1.fna&oh=5eaef95f62029c25f411eeb13603e259&oe=5D35D896](media/12c2379ec5b5235f369142dc9bf4eb0f.jpg)
 
@@ -52,7 +52,7 @@ Login using user name *Ubuntu User* and password *ubuntu*
 
 ##Installing drivers and ros packages to raspberry pi
 
-1.Open lxterminal
+1. Open lxterminal
 
 2.
 ```
@@ -76,19 +76,19 @@ source devel/setup.bash
 
 ##Setting up raspberry pi roscore ip address
 
-1.In new terminal type
+1. In new terminal type
 ```
 nano ~/.bashrc
 ```
-2.Scroll to the bottom of the script and add the following lines
+2. Scroll to the bottom of the script and add the following lines
 
 export ROS_HOSTNAME=10.42.0.1
 
 export ROS_MASTER_URI=http://10.42.0.1:11311
 
-1.Ctrl + x to exit
+1. Ctrl + x to exit
 
-2.Y + enter
+2. Y + enter
 
 ## Shutdown and disconnect the hdmi cable, mouse and keyboard
 
