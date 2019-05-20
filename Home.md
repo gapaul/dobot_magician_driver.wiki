@@ -5,7 +5,7 @@ This guide will help you interface the Dobot Magician arm with Matlab using a PC
 ![](https://user-images.githubusercontent.com/36615718/57993999-85685580-7afe-11e9-8590-994329be3c04.JPG)
 
 
-## Option 1 Raspberry Pi ##
+## Option 1 Raspberry Pi or Single Board Computer ##
 
 Go to
 https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionsForRaspberryPi3AndDobotRobot
