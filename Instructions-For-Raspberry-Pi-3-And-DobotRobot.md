@@ -74,7 +74,7 @@ source devel/setup.bash
 ```
 
 
-##Setting up raspberry pi roscore ip address
+## Setting up raspberry pi roscore ip address
 
 1. In new terminal type
 ```
