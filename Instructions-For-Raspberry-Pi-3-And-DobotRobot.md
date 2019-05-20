@@ -53,8 +53,12 @@ Login using user name *Ubuntu User* and password *ubuntu*
 ## Installing drivers and ros packages to raspberry pi
 
 1. Open lxterminal
+2. Install libserial
+```
+sudo apt install libserial-dev
 
-2.
+```
+3.
 ```
 sudo apt-get update && sudo apt-get upgrade
 ```
