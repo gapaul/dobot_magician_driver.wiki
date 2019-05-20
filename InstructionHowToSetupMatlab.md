@@ -1,18 +1,17 @@
-﻿#**Configuring MATLAB**#
+# Configuring MATLAB
 
 In the repository unzip *matlab_gen_dobot* and place in preferred destination
 
-##WINDOWS##
+## WINDOWS
 
 ***1.Open  and edit javaclasspath.txt***
 
-option1
+### option1
 if you install MATLAB in the default folder the javaclasspath.txtbshould be located in: C:\\Users\\%USERNAME%\\AppData\\Roaming\\MathWorks\\MATLAB\\R2018a
 
-option2
+### option2
 This can also be done in MATLAB command window
 ```
-#!Text
 cd(prefdir)
 
 edit javaclasspath.txt
@@ -30,12 +29,11 @@ C:\\Users\\%USERNAME%\\Downloads\\Robotics2018\\matlab_gen_dobot\\jar\\dobot_mag
 ***3.Add the custom message folder to the MATLAB path by executing:***
 in MATLAB command window
 ```
-#!Text
+
 addpath('Location of msggen folder’)
 ```
 Example:
 ```
-#!Text
 addpath('C:\\Users\\%USERNAME%\\Downloads\\Robotics2018\\matlab_gen\\msggen')
 ```
 savepath
@@ -44,7 +42,7 @@ savepath
 
 4.Type 'javaclasspath' in matlab. Check that the .jar file has been added to the STATIC JAVA PATH
 
-##LINUX##
+##LINUX
 
 ***1.Edit or create javaclasspath.txt***
 
@@ -52,7 +50,6 @@ savepath
 
 (b) Enter:
 ```
-#!Text
 cd ~/.matlab/R2018a
 ```
 where R2018a is the version of your matlab
@@ -62,7 +59,6 @@ Example:
 
 Enter:
 ```
-#!Text
 gedit javaclasspath.txt
 ```
 Type:
@@ -90,7 +86,6 @@ more [here](http://linux-sxs.org/utilities/updatedb.html)
 
 (c) Enter:
 ```
-#!Text
 sudo gedit pathdef.m
 ```
 (d) Enter:
