@@ -50,7 +50,7 @@ Login using user name *Ubuntu User* and password *ubuntu*
 
 ![https://scontent.fcbr1-1.fna.fbcdn.net/v/t1.15752-9/56400429_307961279901267_5503730977546960896_n.jpg?_nc_cat=111&_nc_ht=scontent.fcbr1-1.fna&oh=6b33c70f3fa37aa7ad52e6de8f21d372&oe=5D4594F0](media/2fdd5ba8180881aeff055d6f304b7f98.jpg)
 
-##Installing drivers and ros packages to raspberry pi
+## Installing drivers and ros packages to raspberry pi
 
 1. Open lxterminal
 
