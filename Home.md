@@ -17,7 +17,8 @@ for instruction on how to set up the Raspberry Pi 3 and connect to Windows or Ma
 
 To connect the Dobot robot to a native pc directly follow the instructions
 
-at https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionsForNativeLinux
+at 
+https://github.com/gapaul/dobot_magician_driver/wiki/Instructions-For-Native-Linux
 
 ## Setting up Matlab ##
 
