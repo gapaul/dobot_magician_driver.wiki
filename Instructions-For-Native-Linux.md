@@ -9,7 +9,6 @@
 4. Install libserial
 ```
 sudo apt install libserial-dev
-
 ```
 
 ## Install Package
