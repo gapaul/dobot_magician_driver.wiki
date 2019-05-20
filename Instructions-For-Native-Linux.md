@@ -6,6 +6,12 @@
 
 3. create catkin_ws follow instructions at http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment
 
+4. Install libserial
+```
+sudo apt install libserial-dev
+
+```
+
 ## Install Package
 
 1. Open terminal
