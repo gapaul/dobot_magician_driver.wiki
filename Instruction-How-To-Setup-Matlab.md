@@ -1,6 +1,6 @@
 # Configuring MATLAB
 
-In the repository unzip *matlab_gen_dobot* and place in preferred destination
+In the repository unzip *matlab_gen_dobot_driver.zip* and place in preferred destination
 
 ## WINDOWS
 
