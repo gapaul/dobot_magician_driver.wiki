@@ -1,14 +1,14 @@
 # ﻿Instructions for Native Linux and Dobot robot
 ## Prerequisites
-1.linux pc preferably ubuntu 16.04
+1. linux pc preferably ubuntu 16.04
 
-2.install ros kinetic follow instructions at http://wiki.ros.org/kinetic/Installation/Ubuntu
+2. install ros kinetic follow instructions at http://wiki.ros.org/kinetic/Installation/Ubuntu
 
-3.create catkin_ws follow instructions at http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment
+3. create catkin_ws follow instructions at http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment
 
 ## Install Package
 
-1.Open terminal
+1. Open terminal
 
 2.
 ```
@@ -35,20 +35,20 @@ source devel/setup.bash
 
 ## Setting up roscore ip address
 
-1.In new terminal type
+1. In new terminal type
 ```
 nano ~/.bashrc
 ```
 
-2.Scroll to the bottom of the script and add the following lines
+2. Scroll to the bottom of the script and add the following lines
 
 export ROS_HOSTNAME=localhost
 
 export ROS_MASTER_URI=http://localhost:11311
 
-3.Ctrl + x to exit
+3. Ctrl + x to exit
 
-4.Y + enter
+4. Y + enter
 
 5.
 ```
