@@ -6,7 +6,7 @@
 
 3.create catkin_ws follow instructions at http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment
 
-##Install Package
+## Install Package
 
 1.Open terminal
 
@@ -33,7 +33,7 @@ catkin_make
 source devel/setup.bash
 ```
 
-##Setting up roscore ip address
+## Setting up roscore ip address
 
 1.In new terminal type
 ```
@@ -55,8 +55,7 @@ export ROS_MASTER_URI=http://localhost:11311
 source ~/.bashrc
 ```
 
-##Launching ros packages
-
+## Launching ros packages
 ```
 roslaunch dobot_magician dobot_magician.launch
 ```
