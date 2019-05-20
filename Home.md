@@ -31,7 +31,5 @@ to configure Matlab with the Dobot Magician robot for Windows, Mac, and Linux
 ## Matlab commands ##
 
 Follow instructions at
-
-https://github.com/gapaul/dobot_magician_driver/wiki/Matlab-Commands
-
+Please wait for instructions
 to use Matlab to command the Dobot Magician robot
