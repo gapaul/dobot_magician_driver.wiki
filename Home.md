@@ -12,15 +12,7 @@ https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionsForRaspberryPi3AndD
 
 for instruction on how to set up the Raspberry Pi 3 and connect to Windows or Mac.
 
-## Option 2 UPboard ##
-
-Note: that the software and packages are already installed on the available UPboards, therefore no installation on board required.
-
-To connect upboard to mac or windows go to
-
-https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionsForUpboard
-
-## Option 3 Native Linux ##
+## Option 2 Native Linux ##
 
 To connect the Dobot robot to a native pc directly follow the instructions
 
