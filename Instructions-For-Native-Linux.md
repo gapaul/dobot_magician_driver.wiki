@@ -59,9 +59,7 @@ source ~/.bashrc
 ```
 sudo cp -i  ~/catkin_ws/src/dobot_magician_driver/supporting/43-dobot_magician.rules /etc/udev/rules.d
 ```
-
-
 ## Launching ros packages
 ```
-roslaunch dobot_magician dobot_magician.launch
+roslaunch dobot_magician_driver dobot_magician.launch
 ```
