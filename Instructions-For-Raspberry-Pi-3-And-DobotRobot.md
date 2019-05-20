@@ -114,7 +114,7 @@ export ROS_MASTER_URI=http://10.42.0.1:11311
 
 7. In ssh terminal type
 ```
-roslaunch dobot_magician dobot_magician.launch
+roslaunch dobot_magician_driver dobot_magician.launch
 ```
 
 
