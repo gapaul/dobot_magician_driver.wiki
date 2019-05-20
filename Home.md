@@ -2,7 +2,7 @@
 
 This guide will help you interface the Dobot Magician arm with Matlab using a PC running Linux or a SBC capable of running Linux such as a Raspberry Pi 3 b+ or an Upboard.
 
-![](https://user-images.githubusercontent.com/34223307/57910730-54530f80-78c9-11e9-8ae9-ee7d7b795557.png)
+![](https://user-images.githubusercontent.com/36615718/57993999-85685580-7afe-11e9-8590-994329be3c04.JPG)
 
 
 ## Option 1 Raspberry Pi ##
