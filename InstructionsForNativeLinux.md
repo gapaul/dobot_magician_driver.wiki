@@ -1,4 +1,4 @@
-﻿#** Instructions for Native Linux and Dobot robot **#
+# ﻿Instructions for Native Linux and Dobot robot
 ##Prerequisites##
 1.linux pc preferably ubuntu 16.04
 
@@ -12,15 +12,12 @@
 
 2.
 ```
-#!Text
 sudo apt-get update && sudo apt-get upgrade
 ```
 ```
-#!Text
 cd ~/catkin_ws/src
 ```
 ```
-#!Text
 git clone git clone https://timyanmuk@bitbucket.org/timym/dobot-robot-ros.git
 
 ```
@@ -29,12 +26,10 @@ git clone git clone https://timyanmuk@bitbucket.org/timym/dobot-robot-ros.git
 cd ..
 ```
 ```
-#!Text
 catkin_make 
 
 ```
 ```
-#!Text
 source devel/setup.bash
 ```
 
@@ -42,7 +37,6 @@ source devel/setup.bash
 
 1.In new terminal type
 ```
-#!Text
 nano ~/.bashrc
 ```
 
@@ -58,13 +52,11 @@ export ROS_MASTER_URI=http://localhost:11311
 
 5.
 ```
-#!Text
 source ~/.bashrc
 ```
 
 ##Launching ros packages##
 
 ```
-#!Text
 roslaunch dobot_magician dobot_magician.launch
 ```
