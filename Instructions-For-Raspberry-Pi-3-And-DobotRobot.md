@@ -1,6 +1,6 @@
-﻿#** Instructions for raspberry pi 3 B+ and Dobot robot **#
+# Instructions for raspberry pi 3 B+ and Dobot robot
 
-##Setting up host computer##
+## Setting up host computer
 
 Download latest ubiquity at <https://downloads.ubiquityrobotics.com/pi.html>
 
@@ -36,7 +36,7 @@ reader or a micro sd adapter.
 
 ![](media/cc5851ad1edb957690dfa9b90fbc8923.png)
 
-##Setting up raspberry pi##
+##Setting up raspberry pi
 
 1.Remove sd card from host computer and insert into raspberry pi
 
@@ -65,17 +65,14 @@ sudo apt-get update && sudo apt-get upgrade
 cd ~/catkin_ws/src
 ```
 ```
-#!Text
 git clone https://timyanmuk@bitbucket.org/timym/dobot-robot-ros.git
 
 ```
 ```
-#!Text
 catkin_make -j1
 
 ```
 ```
-#!Text
 source devel/setup.bash
 ```
 
@@ -84,7 +81,6 @@ source devel/setup.bash
 
 1.In new terminal type
 ```
-#!Text
 nano ~/.bashrc
 ```
 2.Scroll to the bottom of the script and add the following lines
@@ -124,7 +120,6 @@ export ROS_MASTER_URI=http://10.42.0.1:11311
 
 7.In ssh terminal type
 ```
-#!Text
 roslaunch dobot_magician dobot_magician.launch
 ```
 
