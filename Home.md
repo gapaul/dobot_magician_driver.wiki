@@ -24,7 +24,7 @@ https://github.com/gapaul/dobot_magician_driver/wiki/Instructions-For-Native-Lin
 
 Follow instructions at
 
-https://bitbucket.org/timym/dobot-robot-ros/wiki/InstructionHowToSetupMatlab
+https://github.com/gapaul/dobot_magician_driver/wiki/Instruction-How-To-Setup-Matlab
 
 to configure Matlab with the Dobot Magician robot for Windows, Mac, and Linux
 
