@@ -23,7 +23,7 @@ sudo apt-get update && sudo apt-get upgrade
 cd ~/catkin_ws/src
 ```
 ```
-git clone https://timyanmuk@bitbucket.org/timym/dobot-robot-ros.git
+git clone https://github.com/gapaul/dobot_magician_driver.git
 
 ```
 ```
