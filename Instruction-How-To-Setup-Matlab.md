@@ -7,7 +7,7 @@ In the repository unzip *matlab_gen_dobot_driver.zip* and place in preferred des
 ***1.Open  and edit javaclasspath.txt***
 
 ### option1
-if you install MATLAB in the default folder the javaclasspath.txtbshould be located in: C:\\Users\\%USERNAME%\\AppData\\Roaming\\MathWorks\\MATLAB\\R2018a
+if you install MATLAB in the default folder the javaclasspath.txt should be located in: C:\\Users\\%USERNAME%\\AppData\\Roaming\\MathWorks\\MATLAB\\R2018a
 
 ### option2
 This can also be done in MATLAB command window
