@@ -63,7 +63,7 @@ gedit javaclasspath.txt
 ```
 Type:
 
-/home/student/Robotics2018/matlab_gen/jar/robotics_cyton-0.0.0.jar
+/home/student/Robotics2018/matlab_gen/jar/dobot_magician_driver-0.0.0.jar
 
 If you are using your own device the version and location of the MATLAB install
 may be different
