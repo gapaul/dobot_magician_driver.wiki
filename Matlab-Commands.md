@@ -103,6 +103,10 @@ emotormsg_ = rosmessage(emotorsvc_);
 ```
 
 Send command to dobot
+Function turns the stepper motor on either the conveyor belt, linear rail or the   extruder stepper motor
+* index: sets which stepper port to control (0-stepper1 1-stepper2)
+* is_enabled: sets whether to turn on or turn off the stepper motor (0-0ff 1-on) 
+* speed: sets the speed of the motor  (+ values clockwise, - values counterclockwise)
 
 ```
 emotormsg_.Index=0;
