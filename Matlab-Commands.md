@@ -93,6 +93,25 @@ suctioncupsvc_.call(suctioncupmsg_);
 
 ```
 
+## Set EMotor
+
+Setup Variables
+
+```
+emotorsvc_ = rossvcclient('/dobot_magician/EIO/set_eMotor');
+emotormsg_ = rosmessage(emotorsvc_);
+```
+
+Send command to dobot
+
+```
+emotormsg_.Index=0;
+emotormsg_.IsEnabled=0;
+emotormsg_.Speed=-10000;
+emotorsvc_.call(emotormsg_);
+
+```
+
 ## Create a subscriber to view the current state of each joint ##
 
 Setup Variables
