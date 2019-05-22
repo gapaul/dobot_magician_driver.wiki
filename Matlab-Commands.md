@@ -81,7 +81,7 @@ Setup Variables
 
 ```
 suctioncupsvc_ = rossvcclient('/dobot_magician/end_effector/set_suction_cup');
-suctioncupmsg_ = rosmessage(suctioncup_);
+suctioncupmsg_ = rosmessage(suctioncupsvc_);
 ```
 
 Send command to dobot
