@@ -58,7 +58,7 @@ jangmsg_.TargetPoints = [ -0.2, 0.8, 0.6, -0.4 ];
 jangsvc_.call(jangmsg_);
 ```
 
-## Set gripper
+## Set Gripper
 
 Setup Variables
 
@@ -75,7 +75,7 @@ grippermsg_.EndEffectorState=1;
 grippersvc_.call(grippermsg_);
 
 ```
-## Set suction cup
+## Set Suction Cup
 
 Setup Variables
 
