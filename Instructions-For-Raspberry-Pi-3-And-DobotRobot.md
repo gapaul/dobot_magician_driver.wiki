@@ -67,7 +67,11 @@ cd ~/catkin_ws/src
 ```
 ```
 git clone https://github.com/gapaul/dobot_magician_driver.git
-
+```
+```
+cd..
+```
+```
 ```
 ```
 catkin_make -j1
