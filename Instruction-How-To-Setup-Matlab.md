@@ -1,3 +1,30 @@
+To interface matlab code with the dobot_magician_driver, your matlab requires configuration. A matlab gen file is needed for sending and receiving supported message types. 
+For more information go to https://au.mathworks.com/help/robotics/ug/ros-custom-message-support.html
+  
+# Optional Creating matlab gen file
+skip this step if you are using a downloaded matlab gen file
+1. go to a preferred directory (eg: desktop)
+2. create a folder named dobot_magician
+3. download or clone the repository into the dobot_magician folder
+4. unzip dobot_magician_driver-master.zip
+5. rename unzipped folder (dobot_magician_driver-master) to dobot_magician_driver
+6. install Robotics System Toolbox Interface for ROS Custom Messages
+in matlab's command window type  
+```
+roboticsAddons 
+```
+
+7. in matlab's command window type folderpath = 'path of dobot_magician folder';    
+Example:
+```
+folderpath = 'c:\Users\student\Desktop\dobot_magician';
+```
+8. generate custom msg
+```
+rosgenmsg(folderpath)
+```
+9. The generated file should appear in dobot_magician folder as matlab_gen. Rename folder to matlab_gen_dobot_driver
+
 # Configuring MATLAB
 
 In the repository unzip *matlab_gen_dobot_driver.zip* and place in preferred destination
