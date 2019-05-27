@@ -27,7 +27,7 @@ rosgenmsg(folderpath)
 
 # Configuring MATLAB
 
-In the repository unzip *matlab_gen_dobot_driver.zip* and place in preferred destination
+If you downloaded matlab gen file unzip *matlab_gen_dobot_driver.zip* and place in preferred destination
 
 ## WINDOWS
 
