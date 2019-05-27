@@ -1,7 +1,7 @@
 To interface matlab code with the dobot_magician_driver, your matlab requires configuration. A matlab gen file is needed for sending and receiving supported message types. 
 For more information go to https://au.mathworks.com/help/robotics/ug/ros-custom-message-support.html
   
-# Optional Creating matlab gen file
+# Optional (Creating matlab gen file)
 skip this step if you are using a downloaded matlab gen file
 1. go to a preferred directory (eg: desktop)
 2. create a folder named dobot_magician
