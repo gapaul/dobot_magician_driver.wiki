@@ -117,7 +117,7 @@ emotorsvc_.call(emotormsg_);
 
 ```
 
-## Set Continuous Path Parameters
+## Set Continuous Path Commands
 
 Function sets the Continuous Path Parameters
 
@@ -135,12 +135,37 @@ Set CP Parameters (planAcc, junctionVel, acc or period based on realtimeTrack)
 * period: Interpolation period; used in real time mode only
 * realtimeTrack: 0 for non-real-time mode; 1 for real-time mode
 
-Send commands to Dobot
+Send command to dobot
 
 ```
 cpparamsmsg_.CPParams=[planAcc,junctionVel,acc];
 cpparamsmsg_.realtimeTrack=0;
 cpparamssvc_.call(cpparamsmsg_);
+```
+## Set Continuous Path Parameters
+
+Function controls the dobot to move based on a given trajectory
+
+Setup Variables
+
+```
+cpcmdsvc_ = rossvcclient('/dobot_magician/CP/set_cp_cmd’);
+cpcmdmsg_ = rosmessage(cpcmdsvc_);
+```
+
+Set CP Mode
+* cpMode: 0 for Relative Mode, 1 for Absolute Mode
+
+Set CP Trajectory (x,y,z,velocity)
+* x,y,z: Relative Mode - Cartesian Increment; Absolute Mode - Cartesian Coordinates
+* velocity
+
+Send command to dobot
+
+```
+cpcmdmsg_.CPCmd=[x,y,z,velocity];
+cpcmdmsg_.cpMode=1;
+cpcmdsvc_.call(cpcmdmsg_);
 ```
 
 ## Create a subscriber to view the current state of each joint ##
