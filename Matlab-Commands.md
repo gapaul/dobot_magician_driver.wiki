@@ -129,11 +129,11 @@ cpparamsmsg_ = rosmessage(cpparamssvc_);
 ```
 
 Set CP Parameters (planAcc, junctionVel, acc or period based on realtimeTrack)
-planAcc: Maximum planned acceleration
-juntionVel: Maximum junction velocity
-acc: Maximum actual acceleration; used in non-real-time mode only
-period: Interpolation period; used in real time mode only
-realtimeTrack: 0 for non-real-time mode; 1 for real-time mode
+* planAcc: Maximum planned acceleration
+* juntionVel: Maximum junction velocity
+* acc: Maximum actual acceleration; used in non-real-time mode only
+* period: Interpolation period; used in real time mode only
+* realtimeTrack: 0 for non-real-time mode; 1 for real-time mode
 
 Send commands to Dobot
 
