@@ -117,7 +117,7 @@ emotorsvc_.call(emotormsg_);
 
 ```
 
-## Set Continuous Path Commands
+## Set Continuous Path Parameters
 
 Function sets the Continuous Path Parameters
 
@@ -142,7 +142,7 @@ cpparamsmsg_.CPParams=[planAcc,junctionVel,acc];
 cpparamsmsg_.realtimeTrack=0;
 cpparamssvc_.call(cpparamsmsg_);
 ```
-## Set Continuous Path Parameters
+## Set Continuous Path Command
 
 Function controls the dobot to move based on a given trajectory
 
