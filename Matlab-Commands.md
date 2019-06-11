@@ -139,7 +139,7 @@ Send command to dobot
 
 ```
 cpparamsmsg_.CPParams=[planAcc,junctionVel,acc];
-cpparamsmsg_.realtimeTrack=0;
+cpparamsmsg_.RealtimeTrack=0;
 cpparamssvc_.call(cpparamsmsg_);
 ```
 ## Set Continuous Path Command
@@ -164,7 +164,7 @@ Send command to dobot
 
 ```
 cpcmdmsg_.CPCmd=[x,y,z,velocity];
-cpcmdmsg_.cpMode=1;
+cpcmdmsg_.CpMode=1;
 cpcmdsvc_.call(cpcmdmsg_);
 ```
 
