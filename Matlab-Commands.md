@@ -174,18 +174,16 @@ Functions to use the Dobot's built-in I/O Ports
 
 
 ### I/O Multiplexing
-The first thing you should do is to set the multiplexing state of the I/O Ports.
-There are 20 I/O Ports, to know which one is which, please refer to page 29-32 of the Dobot's Manual.
-You can download the manual [here](http://bit.do/DobotManual)
+The first thing you should do is to set the multiplexing state of the I/O Ports. There are 20 I/O Ports, to know which one is which, please refer to page 29-32 of the Dobot's Manual. You can download the manual [here](http://bit.do/DobotManual)
 
 The I/O Multiplexing values are:
-* 0 - IOFunctionDummy;  // 	Invalid
-* 1 - IOFunctionDO;     // 	I/O output
-* 2 - IOFunctionPWM;    // 	PWM output
-* 3 - IOFunctionDI;     // 	I/O input
-* 4 - IOFunctionADC;    // 	A/D input
-* 5 - IOFunctionDIPU;   // 	Pull-up input
-* 6 - IOFunctionDIPD    // 	Pull-down input
+* 0 - Invalid
+* 1 - Digital Output
+* 2 - Pulse-Width Modulation (PWM) Output
+* 3 - Digital Input
+* 4 - Analog Input (ADC)
+* 5 - Pull-up Digital Input
+* 6 - Pull-down Digital Input
 
 Setup the variables
 ```
@@ -193,7 +191,7 @@ iomuxsvc_ = rossvcclient('/dobot_magician/IO/set_multiplexing’);
 iomuxmsg_ = rosmessage(iomuxsvc_);
 ```
 
-Send command to dobot with address and multiplexing
+Send command to the Dobot with address and multiplexing
 
 ```
 iomuxmsg_.Address = 1;		% put the address here
@@ -203,9 +201,7 @@ iomuxsvc_.call(iomuxmsg_);
 
 
 ### I/O Digital Output
-To set the digital output of an I/O port, you need to specify the address and the state (HIGH - 1, LOW - 0)
-To know which of the ports support digital output and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
-You can download the manual [here](http://bit.do/DobotManual)
+To set the digital output of an I/O port, you need to specify the address and the state (HIGH - 1, LOW - 0). To know which of the ports support digital output and at what voltage level, please refer to page 29-32 of the Dobot's Manual. You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
 ```
@@ -213,7 +209,7 @@ iodosvc_ = rossvcclient('/dobot_magician/IO/set_digital_output’);
 iodomsg_ = rosmessage(iodosvc_);
 ```
 
-Send command to dobot with address and digital output level
+Send command to the Dobot with address and digital output level
 
 ```
 iodomsg_.Address = 1;		% put the address here
@@ -223,9 +219,7 @@ iodosvc_.call(iodomsg_);
 
 
 ### I/O Pulse-Width Modulation (PWM) Output
-To set the PWM output of an I/O port, you need to specify the address, the PWM frequency (10Hz - 1MH) and the duty-cycle (0-100)
-To know which of the ports support PWM output and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
-You can download the manual [here](http://bit.do/DobotManual)
+To set the PWM output of an I/O port, you need to specify the address, the PWM frequency (10Hz - 1MH) and the duty-cycle (0-100). To know which of the ports support PWM output and at what voltage level, please refer to page 29-32 of the Dobot's Manual. You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
 ```
@@ -233,7 +227,7 @@ iopwmsvc_ = rossvcclient('/dobot_magician/IO/set_pwm_output);
 iopwmmsg_ = rosmessage(iopwmsvc_);
 ```
 
-Send command to dobot with address, frequency and duty-cycle
+Send command to the Dobot with address, frequency and duty-cycle
 
 ```
 iopwmmsg_.Address = 4;		% put the address here
@@ -244,9 +238,7 @@ iopwmsvc_.call(iopwmmsg_);
 
 
 ### I/O Digital Input
-To get the digital input of an I/O port, you need to specify the address
-To know which of the ports support digital input and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
-You can download the manual [here](http://bit.do/DobotManual)
+To get the digital input of an I/O port, you need to specify the address. To know which of the ports support digital input and at what voltage level, please refer to page 29-32 of the Dobot's Manual. You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
 ```
@@ -254,7 +246,7 @@ iodisvc_ = rossvcclient('/dobot_magician/IO/get_digital_input’);
 iodimsg_ = rosmessage(iodisvc_);
 ```
 
-Send command to dobot with address and read the returning level
+Send command to the Dobot with address and read the returning level
 
 ```
 iodimsg_.Address = 1;		% put the address here
@@ -264,17 +256,15 @@ level = iodiresp.Level;		% extracting the level we are trying to get
 
 
 ### I/O Analog Input
-To get the analog input of an I/O port, you need to specify the address
-To know which of the ports support analog input and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
-You can download the manual [here](http://bit.do/DobotManual)
+To get the analog input of an I/O port, you need to specify the address. To know which of the ports support analog input and at what voltage level, please refer to page 29-32 of the Dobot's Manual. You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
 ```
-ioadcsvc_ = rossvcclient('/dobot_magician/IO/get_digital_input’);
+ioadcsvc_ = rossvcclient('/dobot_magician/IO/get_analog_input’);
 ioadcmsg_ = rosmessage(ioadcsvc_);
 ```
 
-Send command to dobot with address and read the returning level
+Send command to the Dobot with address and read the returning level
 
 ```
 ioadcmsg_.Address = 1;		% put the address here
