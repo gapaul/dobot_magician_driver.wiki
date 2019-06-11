@@ -175,7 +175,7 @@ Functions to use the Dobot's built-in I/O Ports
 
 ### I/O Multiplexing
 The first thing you should do is to set the multiplexing state of the I/O Ports.
-There are 20 I/O Ports, to know which one is which, please refer to page 29-32 of the Dobot's Manual
+There are 20 I/O Ports, to know which one is which, please refer to page 29-32 of the Dobot's Manual.
 You can download the manual [here](http://bit.do/DobotManual)
 
 The I/O Multiplexing values are:
@@ -204,7 +204,7 @@ iomuxsvc_.call(iomuxmsg_);
 
 ### I/O Digital Output
 To set the digital output of an I/O port, you need to specify the address and the state (HIGH - 1, LOW - 0)
-To know which of the ports support digital output and at what voltage level, please refer to page 29-32 of the Dobot's Manual
+To know which of the ports support digital output and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
 You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
@@ -224,7 +224,7 @@ iodosvc_.call(iodomsg_);
 
 ### I/O Pulse-Width Modulation (PWM) Output
 To set the PWM output of an I/O port, you need to specify the address, the PWM frequency (10Hz - 1MH) and the duty-cycle (0-100)
-To know which of the ports support PWM output and at what voltage level, please refer to page 29-32 of the Dobot's Manual
+To know which of the ports support PWM output and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
 You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
@@ -245,7 +245,7 @@ iopwmsvc_.call(iopwmmsg_);
 
 ### I/O Digital Input
 To get the digital input of an I/O port, you need to specify the address
-To know which of the ports support digital input and at what voltage level, please refer to page 29-32 of the Dobot's Manual
+To know which of the ports support digital input and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
 You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
@@ -265,7 +265,7 @@ level = iodiresp.Level;		% extracting the level we are trying to get
 
 ### I/O Analog Input
 To get the analog input of an I/O port, you need to specify the address
-To know which of the ports support analog input and at what voltage level, please refer to page 29-32 of the Dobot's Manual
+To know which of the ports support analog input and at what voltage level, please refer to page 29-32 of the Dobot's Manual.
 You can download the manual [here](http://bit.do/DobotManual)
 
 Setup the variables
