@@ -163,7 +163,7 @@ Set CP Trajectory (x,y,z,velocity)
 Send command to dobot
 
 ```
-cpcmdmsg_.CPCmd=[x,y,z,velocity];
+cpcmdmsg_.CpCmd=[x,y,z,velocity];
 cpcmdmsg_.CpMode=1;
 cpcmdsvc_.call(cpcmdmsg_);
 ```
