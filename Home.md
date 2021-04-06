@@ -20,14 +20,6 @@ To connect the Dobot robot to a native pc directly follow the instructions
 at 
 https://github.com/gapaul/dobot_magician_driver/wiki/Instructions-For-Native-Linux
 
-## Setting up Matlab ##
-
-Follow instructions at
-
-https://github.com/gapaul/dobot_magician_driver/wiki/Instruction-How-To-Setup-Matlab
-
-to configure Matlab with the Dobot Magician robot for Windows, Mac, and Linux
-
 ## Matlab commands ##
 
 Follow instructions at
