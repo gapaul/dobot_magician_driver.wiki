@@ -3,6 +3,7 @@
 This guide will help you interface the Dobot Magician arm with Matlab using a PC running Linux or a SBC capable of running Linux such as a Raspberry Pi 3 b+ or an Upboard.
 This driver is developed based on the following documentation provided by Shenzhen Yuejiang Technology Co.,Ltd:
 - Dobot Communication Protocol
+- Dobot Magician User Manual
 
 Before using the robot, it is highly recommended that you refer to the Dobot User Guide for a brief summary about the robot itself.
 
@@ -28,6 +29,6 @@ https://github.com/gapaul/dobot_magician_driver/wiki/Instructions-For-Native-Lin
 
 Follow instructions at
 
-https://github.com/gapaul/dobot_magician_driver/wiki/Matlab-Commands
+https://github.com/gapaul/dobot_magician_driver/wiki/MATLAB-Example
 
 to use Matlab to command the Dobot Magician robot
