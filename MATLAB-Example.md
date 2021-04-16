@@ -1,4 +1,4 @@
-# Control Dobot from MATLAB #
+# Controlling the Dobot from MATLAB #
 
 ## Please read before controlling the robot: ##
 
