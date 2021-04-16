@@ -1,14 +1,14 @@
-# Control Dobot from Matlab #
+# Control Dobot from MATLAB #
 
 ## Please read before controlling the robot: ##
 
-Sending commands through MATLAB when connected to the physical Dobot should result in movement. Ensure adequate signage is used, the environment is clear of obstacles, and personnel within the surrounding area are notified of your intentions. 
+Sending commands through MATLAB when connected to the physical Dobot should result in movement. Ensure adequate signage is used, the environment is clear of obstacles, and personnel within the surrounding area are notified of your intentions. Additional measures outlined in your SWMS and RA should be compliant with the environment set up. 
 
-The robot should also be supervised at all time. When not in use, please make sure that it is turned off appropriately.
+The robot should also be supervised at all times. When not in use, make sure that it is powered off.
 
-Before sending any motion command to the robot, please make sure to check the trajectory for potential collision.
+Before sending any motion command to the robot, check the trajectory for potential collisions.
 
-Please also ensure that you are connected to the ROS Master (if you are using a Window machine with a Raspberry Pi or other mini computers) by typing the following command to MATLAB command window:
+Ensure that you are connected to the ROS Master (if you are using a Window machine with a Raspberry Pi or other mini computers) by typing the following command to MATLAB command window:
 ```
 rosnode list
 ```
@@ -16,25 +16,25 @@ Check if ```dobot_magician_node``` is presented.
 
 ## MATLAB command
 
-An example ```DobotMacigian``` class is provided alongside with a matlab test script as an example of how to control the Dobot using MATLAB. The driver uses ros topics to control different aspects of the robot, ranging from joint and end effector motion, to io, conveyor belt, and linear rail commands.
+An example ```DobotMagician``` class is provided alongside with a MATLAB test script as an example of how to control the Dobot through MATLAB. The driver uses ROS topics to control different aspects of the robot, ranging from joint and end effector motion, to IO, conveyor belt, and linear rail commands.
 
-You are free to modify or change the provided example matlab files to suit your application.
+You are free to modify or change the provided example MATLAB commands to suit your application.
 
 ### Intialise connection
 
-To initialise a connection to the ROS computer from MATLAB, please call ```rosinit``` with the correct IP address. If you are running the driver directly from you PC, simply call ```rosinit```
+To initialise a connection to the ROS computer from MATLAB, call ```rosinit``` with the correct IP address specified. If you are running the driver directly from you PC, simply call ```rosinit```
 
 ```
-%% For UTS Pi, please check the IP address
+%% If using the UTS Pi, please check the IP address
 rosinit('192.168.0.253');
 %% Use this if the driver is on your Linux laptop
 rosinit;
 ```
 
-You can call ```rosnode list``` to check if the ```dobot_magician_node``` exists. If not, make sure that:
+You can call ```rosnode list``` to check whether the ```dobot_magician_node``` exists. If not, ensure that:
 - If you are using the driver from a seperate computer (Pi), make sure that the ROS computer is fully booted. The Pi usually takes 2 minutes or more to be fully booted.
-- Make sure that your MATLAB computer can actually "see" the ROS Computer by pinging the IP address of the ROS computer.
-- Make sure that you don't have any firewall that blocks the connection.
+- Your MATLAB computer can actually "see" the ROS Computer by pinging the IP address of the ROS computer.
+- You don't have any firewalls that block the connection.
 
 ### Get the current safety status of the robot
 
@@ -72,7 +72,7 @@ Please note that this is just a "software" implementation of an emergency stop f
 
 When the e-stop command is called, the robot should stop all current motion, including the linear rail or the conveyor belt. It should also turn off all IO ports and reset all IO values to 0. To reset the Dobot, simply reinitialise it.
 
-To E-stop the robot, publish a safety state message with value of 3 (refer to the Safety State section for more information)
+To e-stop the robot, publish a safety state message with value of 3 (refer to the Safety State section for more information)
 
 ```
 [safetyStatePublisher,safetyStateMsg] = rospublisher('/dobot_magician/target_safety_status');
@@ -93,7 +93,7 @@ Check your connection if the latest message is empty
 
 ### Get current end effector pose
 
-Please note the end effector pose is the original end effector pose of the Dobot without any tool attached. So if you are using a specific tool for your Dobot, you may want to calculate the offset from the original end effector to the TCP of your tool and apply additional transformation to get the exact end effector pose according to your tool
+Please note the end effector pose is the original end effector pose of the Dobot without any tool attached. So if you are using a specific tool for your Dobot, you may want to calculate the offset from the original end effector to the TCP of your tool and apply an additional transformation to get the exact end effector pose according to your tool.
 
 To get the current end effector pose
 
@@ -116,7 +116,7 @@ currentEndEffectorQuat = [currentEndEffectorPoseMsg.Pose.Position.W,
 
 ### Get current tool state of the robot
 
-If you are using the provided suction cup or pincer gripper of the dobot, this command allows you to read the current state of the tool (ON or OFF)
+If you are using the provided suction cup or pincer gripper of the Dobot, this command allows you to read the current state of the tool (ON or OFF)
 
 - ON - 1
 - OFF - 0
@@ -128,7 +128,7 @@ currentToolState = toolStateSubscriber.LatestMessage.Data;
 
 ### Get current IO data of the robot
 
-The IO data are defined as the IO pin type and value of all of the IO pins on the Dobot. The IO pin types (or Multiplexing) are listed as follow, and similar to the safety status, they are also coded in numbers:
+The IO data are defined as the IO pin type and value of all of the IO pins on the Dobot. The IO pin types (or multiplexing) are listed as follow, and similar to the safety status, they are also coded in numbers:
 
 - INVALID - 0
 - DIGITAL OUTPUT - 1
@@ -161,7 +161,7 @@ send(railStatusPublisher,railStatusMsg);
 
 You can also turn off the use of linear rail by sending a "false" status using the above command.
 
-Then it is recommended that you reinitialise the Dobot, since the linear rail doesn't store its' position internally. Therefore, similar to the Dobot, it is better to reintialise the Dobot, and since it has acknowledged that the linear rail is in use, it should perform homing with rail as well. Refer to the Initialise Section to see how to intialise the Dobot.
+It is recommended that you reinitialise the Dobot, since the linear rail doesn't store its' position internally. Therefore, similar to the Dobot, it is better to reintialise the Dobot. Once the Dobot has acknowledged that the linear rail is in use, it should perform the homing sequence with the rail as well. Refer to the Initialise Section to see how to intialise the Dobot.
 
 After reintialising, you can get the current position of the linear rail using the following command:
 
@@ -236,7 +236,7 @@ send(railPosPub,railPosMsg);
 
 ### Set IO port data
 
-Please refer to section **Get current IO data of the robot** for more information about the different types of IO ports that the Dobot has, and also page 29 - 32 of the Dobot User Manual. 
+Please refer to section, **Get current IO data of the robot**, for more information about the different types of IO ports that the Dobot has, and also page 29 - 32 of the Dobot User Manual. 
 
 For example, to set port 1 to Digial Output with output value of HIGH
 
