@@ -15,7 +15,7 @@ sudo apt install libserial-dev
 
 1. Open terminal
 
-2.
+2. Input the following commands
 ```
 sudo apt-get update && sudo apt-get upgrade
 ```
@@ -27,12 +27,16 @@ git clone https://github.com/gapaul/dobot_magician_driver.git
 
 ```
 ```
-#!Text
+cd dobot_magician_driver/
+```
+```
+git checkout devel
+```
+```
 cd ..
 ```
 ```
 catkin_make 
-
 ```
 ```
 source devel/setup.bash

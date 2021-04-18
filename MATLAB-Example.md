@@ -12,7 +12,7 @@ Ensure that you are connected to the ROS Master (if you are using a Window machi
 ```
 rosnode list
 ```
-Check if ```dobot_magician_node``` is presented.
+Check if ```/dobot_magician/dobot_magician_node``` is presented.
 
 ## MATLAB command
 
@@ -31,21 +31,23 @@ rosinit('192.168.0.253');
 rosinit;
 ```
 
-You can call ```rosnode list``` to check whether the ```dobot_magician_node``` exists. If not, ensure that:
+You can call ```rosnode list``` to check whether the ```/dobot_magician/dobot_magician_node``` exists. If not, ensure that:
 - If you are using the driver from a seperate computer (Pi), make sure that the ROS computer is fully booted. The Pi usually takes 2 minutes or more to be fully booted.
 - Your MATLAB computer can actually "see" the ROS Computer by pinging the IP address of the ROS computer.
 - You don't have any firewalls that block the connection.
 
-### Get the current safety status of the robot
+***
+## SAFETY STATUS
 
 Safety status is a feature desgined to allow you to monitor the operation of the Dobot. There are 7 types of status and each of them is coded with a number for representation purpose:
 - INVALID - 0
 - DISCONNECTED - 1
 - INITIALISING - 2
 - ESTOPPED - 3
-- OPERATING - 4
+- **OPERATING - 4**
 - PAUSED - 5
 - STOPPED - 6
+### Get the current safety status of the robot
 
 To get the current safety status of the robot
 
@@ -54,7 +56,9 @@ safetyStatusSubscriber = rossubscriber('/dobot_magician/safety_status');
 currentSafetyStatus = safetyStatusSubscriber.LatestMessage.Data;
 ```
 
-### Initialise Dobot
+**Note: Before sending motion commands to the robot, you may want to check if the current safety status is 4 or not. If not then the robot may not react appropriately to the control signal. If that's the case then please re-intialise the robot.**
+
+### Set Initialise Dobot
 
 The Dobot would perform homing to reset the position of all of the encoders of all joints, and if it is set to use with a linear rail, the rail should also home with the robot as well.
 
@@ -65,6 +69,8 @@ To initialise the robot (or reintialise), publish a safety state message with th
 safetyStateMsg.Data = 2;
 send(safetyStatePublisher,safetyStateMsg);
 ```
+
+**Note: When the robot is intialising please make sure that you are not sending other commands to the robot, including commands that read internal values or status of the robot.**
 
 ### Set "Software" Emergency Stop
 
@@ -79,6 +85,10 @@ To e-stop the robot, publish a safety state message with value of 3 (refer to th
 safetyStateMsg.Data = 3;
 send(safetyStatePublisher,safetyStateMsg);
 ```
+
+***
+
+## ROBOT STATE
 
 ### Get the current joint state
 
@@ -105,69 +115,13 @@ currentEndEffectorPosition = [currentEndEffectorPoseMsg.Pose.Position.X,
                               currentEndEffectorPoseMsg.Pose.Position.Y,
                               currentEndEffectorPoseMsg.Pose.Position.Z];
 % Extract the orientation of the end effector
-currentEndEffectorQuat = [currentEndEffectorPoseMsg.Pose.Position.W,
-                          currentEndEffectorPoseMsg.Pose.Position.X,
-                          currentEndEffectorPoseMsg.Pose.Position.Y,
-                          currentEndEffectorPoseMsg.Pose.Position.Z];
+currentEndEffectorQuat = [currentEndEffectorPoseMsg.Pose.Orientation.W,
+                          currentEndEffectorPoseMsg.Pose.Orientation.X,
+                          currentEndEffectorPoseMsg.Pose.Orientation.Y,
+                          currentEndEffectorPoseMsg.Pose.Orientation.Z];
 % Convert from quaternion to euler
 [roll,pitch,yaw] = quat2eul(currentEndEffectorQuat);
 
-```
-
-### Get current tool state of the robot
-
-If you are using the provided suction cup or pincer gripper of the Dobot, this command allows you to read the current state of the tool (ON or OFF)
-
-- ON - 1
-- OFF - 0
-
-```
-toolStateSubscriber = rossubscriber('/dobot_magician/safety_status');
-currentToolState = toolStateSubscriber.LatestMessage.Data;
-```
-
-### Get current IO data of the robot
-
-The IO data are defined as the IO pin type and value of all of the IO pins on the Dobot. The IO pin types (or multiplexing) are listed as follow, and similar to the safety status, they are also coded in numbers:
-
-- INVALID - 0
-- DIGITAL OUTPUT - 1
-- PWM OUTPUT - 2
-- DIGITAL INPUT - 3
-- ADC INPUT - 4
-- PULL-UP DIGITAL INPUT - 5
-- PULL-DOWN DIGITAL INPUT - 6 
-
-There are 20 IO ports on the Dobot, to know which one is which and supports what types of IO, please refer to page 29 - 32 of the Dobot's Use Manual.
-
-The default format of the received data is an array with size of 40. The first 20 values are the corresponding IO Multiplexing of 20 ports and the last 20 values represent the value of those respective ports.
-
-To get the current IO data of the Dobot
-
-```
-ioDataSubscriber = rossubscriber('/dobot_magician/io_data');
-ioMultiplex = ioDataSubscriber.LatestMessage.Data(1:20);
-ioData = ioDataSubscriber.LatestMessage.Data(21:40);
-```
-### Get current position of the linear rail
-
-To use the Dobot with the Linear Rail, first it needs to be configured to recognise the input from the rail. To do so, send the following command:
-
-```
-[railStatusPublisher, railStatusMsg] = rospublisher('/dobot_magician/target_rail_status');
-railStatusMsg.Data = true;
-send(railStatusPublisher,railStatusMsg);
-```
-
-You can also turn off the use of linear rail by sending a "false" status using the above command.
-
-It is recommended that you reinitialise the Dobot, since the linear rail doesn't store its' position internally. Therefore, similar to the Dobot, it is better to reintialise the Dobot. Once the Dobot has acknowledged that the linear rail is in use, it should perform the homing sequence with the rail as well. Refer to the Initialise Section to see how to intialise the Dobot.
-
-After reintialising, you can get the current position of the linear rail using the following command:
-
-```
-railPositionSubscriber = rossubscriber('/dobot_magician/rail_position');
-currentRailPosition = railPositionSubscriber.LatestMessage.Data;
 ```
 
 ### Set target joint state
@@ -210,11 +164,23 @@ targetEndEffectorMsg.Orientation.Z = qua(4);
 send(targetEndEffectorPub,targetEndEffectorMsg);
 ```
 
-### Set tool state
+***
 
-If you are using the default suction cup or pincer gripper of the Dobot as the tool, you can set the state of the tool using the following command:
+## DEFAULT TOOL STATE
+
+If you are using the provided suction cup or pincer gripper of the Dobot, the following commands allow you to read or set the current state of the tool (ON or OFF)
+
 - ON - 1
 - OFF - 0
+
+### Get current tool state of the robot
+
+```
+toolStateSubscriber = rossubscriber('/dobot_magician/tool_state');
+currentToolState = toolStateSubscriber.LatestMessage.Data;
+```
+
+### Set tool state
 
 ```
 % Turn on the tool
@@ -222,21 +188,37 @@ If you are using the default suction cup or pincer gripper of the Dobot as the t
 toolStateMsg.Data = true; 
 send(toolStatePub,toolStateMsg);
 ```
+**Note: this command would only work if you have the default end effector of the roobt attached properly with the vacuum connected.**
 
-### Set linear rail position
+***
 
-Please refer to section **Get current position of the linear rail** for how to setup the robot with the linear rail. The robot needs to be configured with the linear rail before the following commands can be used:
+## IO PORTS
+
+The IO data are defined as the IO pin type and value of all of the IO pins on the Dobot. The IO pin types (or multiplexing) are listed as follow, and similar to the safety status, they are also coded in numbers:
+
+- INVALID - 0
+- DIGITAL OUTPUT - 1
+- PWM OUTPUT - 2
+- DIGITAL INPUT - 3
+- ADC INPUT - 4
+- PULL-UP DIGITAL INPUT - 5
+- PULL-DOWN DIGITAL INPUT - 6 
+
+There are 20 IO ports on the Dobot, to know which one is which and supports what types of IO, please refer to page 29 - 32 of the Dobot's Use Manual.
+
+The default format of the received data is an array with size of 40. The first 20 values are the corresponding IO Multiplexing of 20 ports and the last 20 values represent the value of those respective ports.
+
+### Get current IO data of the robot
+
+To get the current IO data of the Dobot
 
 ```
-position = 0.5 % Move to the position of 0.5
-[railPosPub,railPosMsg] = rospublisher('/dobot_magician/target_rail_position');
-railPosMsg.Data = position;
-send(railPosPub,railPosMsg);
+ioDataSubscriber = rossubscriber('/dobot_magician/io_data');
+ioMultiplex = ioDataSubscriber.LatestMessage.Data(1:20);
+ioData = ioDataSubscriber.LatestMessage.Data(21:40);
 ```
 
 ### Set IO port data
-
-Please refer to section, **Get current IO data of the robot**, for more information about the different types of IO ports that the Dobot has, and also page 29 - 32 of the Dobot User Manual. 
 
 For example, to set port 1 to Digial Output with output value of HIGH
 
@@ -248,4 +230,38 @@ data = 1;
 ioData = [address,ioMux,data];
 ioDataMsg.Data = ioData;
 send(ioDataPub,ioDataMsg);
+```
+
+***
+
+## LINEAR RAIL
+### Get current position of the linear rail
+
+To use the Dobot with the Linear Rail, first it needs to be configured to recognise the input from the rail. To do so, send the following command:
+
+```
+[railStatusPublisher, railStatusMsg] = rospublisher('/dobot_magician/target_rail_status');
+railStatusMsg.Data = true;
+send(railStatusPublisher,railStatusMsg);
+```
+
+You can also turn off the use of linear rail by sending a "false" status using the above command.
+
+It is recommended that you reinitialise the Dobot, since the linear rail doesn't store its' position internally. Therefore, similar to the Dobot, it is better to reintialise the Dobot. Once the Dobot has acknowledged that the linear rail is in use, it should perform the homing sequence with the rail as well. Refer to the Initialise Section to see how to intialise the Dobot.
+
+After reintialising, you can get the current position of the linear rail using the following command:
+
+```
+railPositionSubscriber = rossubscriber('/dobot_magician/rail_position');
+currentRailPosition = railPositionSubscriber.LatestMessage.Data;
+```
+### Set linear rail position
+
+Please refer to section **Get current position of the linear rail** for how to setup the robot with the linear rail. The robot needs to be configured with the linear rail before the following commands can be used:
+
+```
+position = 0.5 % Move to the position of 0.5
+[railPosPub,railPosMsg] = rospublisher('/dobot_magician/target_rail_position');
+railPosMsg.Data = position;
+send(railPosPub,railPosMsg);
 ```
