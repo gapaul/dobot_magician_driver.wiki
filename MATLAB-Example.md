@@ -53,6 +53,7 @@ To get the current safety status of the robot
 
 ```
 safetyStatusSubscriber = rossubscriber('/dobot_magician/safety_status');
+pause(2); %Allow some time for MATLAB to start the subscriber
 currentSafetyStatus = safetyStatusSubscriber.LatestMessage.Data;
 ```
 
@@ -109,6 +110,7 @@ To get the current end effector pose
 
 ```
 endEffectorPoseSubscriber = rossubscriber('/dobot_magician/end_effector_poses'); % Create a ROS Subscriber to the topic end_effector_poses
+pause(2); %Allow some time for MATLAB to start the subscriber
 currentEndEffectorPoseMsg = endEffectorPoseSubscriber.LatestMessage;
 % Extract the position of the end effector from the received message
 currentEndEffectorPosition = [currentEndEffectorPoseMsg.Pose.Position.X,
@@ -177,6 +179,7 @@ If you are using the provided suction cup or pincer gripper of the Dobot, the fo
 
 ```
 toolStateSubscriber = rossubscriber('/dobot_magician/tool_state');
+pause(2); %Allow some time for MATLAB to start the subscriber
 currentToolState = toolStateSubscriber.LatestMessage.Data;
 ```
 
@@ -214,6 +217,7 @@ To get the current IO data of the Dobot
 
 ```
 ioDataSubscriber = rossubscriber('/dobot_magician/io_data');
+pause(2); %Allow some time for MATLAB to start the subscriber
 ioMultiplex = ioDataSubscriber.LatestMessage.Data(1:20);
 ioData = ioDataSubscriber.LatestMessage.Data(21:40);
 ```
@@ -247,12 +251,17 @@ send(railStatusPublisher,railStatusMsg);
 
 You can also turn off the use of linear rail by sending a "false" status using the above command.
 
+**NOTE: SENDING A FALSE STATUS TO TURN OFF THE USE OF THE LINEAR RAIL WOULD ONLY REMOVE THE ABILITY TO CONTROL THE POSITION OF THE RAIL. IF YOU REINITIALISE THE ROBOT, IT WOULD PERFORM HOMING WITH THE RAIL AS EVEN THOUGH THE RAIL STATUS IS SET TO FALSE.**
+
+**RIGHT NOW IT IS UNCLEAR WHAT CAUSE THIS ISSUE, AS WE NEED SOME TIME TO INVESTIGATE. SO PLEASE MAKE SURE TO KEEP THIS IN MIND WHENEVER YOU ARE USING THE ROBOT WITH THE LINEAR RAIL.**
+
 It is recommended that you reinitialise the Dobot, since the linear rail doesn't store its' position internally. Therefore, similar to the Dobot, it is better to reintialise the Dobot. Once the Dobot has acknowledged that the linear rail is in use, it should perform the homing sequence with the rail as well. Refer to the Initialise Section to see how to intialise the Dobot.
 
 After reintialising, you can get the current position of the linear rail using the following command:
 
 ```
 railPositionSubscriber = rossubscriber('/dobot_magician/rail_position');
+pause(2); %Allow some time for MATLAB to start the subscriber
 currentRailPosition = railPositionSubscriber.LatestMessage.Data;
 ```
 ### Set linear rail position

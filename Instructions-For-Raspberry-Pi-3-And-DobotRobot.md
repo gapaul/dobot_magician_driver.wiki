@@ -69,6 +69,12 @@ cd ~/catkin_ws/src
 git clone https://github.com/gapaul/dobot_magician_driver.git
 ```
 ```
+cd dobot_magician_driver/
+```
+```
+git checkout devel
+```
+```
 cd..
 ```
 ```
