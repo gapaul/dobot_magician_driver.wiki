@@ -274,3 +274,19 @@ position = 0.5 % Move to the position of 0.5
 railPosMsg.Data = position;
 send(railPosPub,railPosMsg);
 ```
+
+***
+## CONVEYOR BELT
+
+### Set Conveyor belt velocity
+
+To set the velocity for the conveyor belt, please send the follow command:
+```
+enableConveyor = true % Enable the conveyor belt
+velocity = 15000 % this velocity is the number of ticks per second of the stepper motor that moves the conveyor belt. 
+[beltPub,beltMsg] = rospublisher('/dobot_magician/target_e_motor_state');
+beltMsg.Data = [enableConveyor,velocity];
+send(beltPub,beltMsg);
+```
+
+**Note: The velocity of the belt is not in meter per second. It is the number of pulse of the stepper motor that controls the belt produces. You have to work out a way to convert pulse per second to meter per second if you really need to use that value. Furthermore, it is recommened that the velocity should be less that 15000.**
