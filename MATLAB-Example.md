@@ -218,8 +218,8 @@ To get the current IO data of the Dobot
 ```
 ioDataSubscriber = rossubscriber('/dobot_magician/io_data');
 pause(2); %Allow some time for MATLAB to start the subscriber
-ioMultiplex = ioDataSubscriber.LatestMessage.Data(1:20);
-ioData = ioDataSubscriber.LatestMessage.Data(21:40);
+ioMultiplex = ioDataSubscriber.LatestMessage.Data(2:21);
+ioData = ioDataSubscriber.LatestMessage.Data(23:42);
 ```
 
 ### Set IO port data
