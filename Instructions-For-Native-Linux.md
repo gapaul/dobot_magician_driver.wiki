@@ -1,8 +1,8 @@
 # ﻿Instructions for Native Linux and Dobot robot
 ## Prerequisites
-1. linux pc preferably ubuntu 18.04
+1. linux pc preferably ubuntu 18.04 (16.04 and 20.04 should work as well)
 
-2. install ros kinetic follow instructions at http://wiki.ros.org/kinetic/Installation/Ubuntu
+2. install ros melodic follow instructions at http://wiki.ros.org/melodic/Installation/Ubuntu
 
 3. create catkin_ws follow instructions at http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment
 
