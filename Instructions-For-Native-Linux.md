@@ -1,15 +1,10 @@
 # ﻿Instructions for Native Linux and Dobot robot
 ## Prerequisites
-1. linux pc preferably ubuntu 16.04
+1. linux pc preferably ubuntu 18.04
 
 2. install ros kinetic follow instructions at http://wiki.ros.org/kinetic/Installation/Ubuntu
 
 3. create catkin_ws follow instructions at http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment
-
-4. Install libserial
-```
-sudo apt install libserial-dev
-```
 
 ## Install Package
 
