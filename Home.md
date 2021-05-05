@@ -32,3 +32,18 @@ Follow instructions at
 https://github.com/gapaul/dobot_magician_driver/wiki/MATLAB-Example
 
 to use Matlab to command the Dobot Magician robot
+
+## Update the driver
+
+To update the driver, please follow the below instructions.
+
+1. Open terminal by Ctrl + Alt + T
+2. Input the following commands:
+
+```
+cd catkin_ws/src/dobot_magician_driver
+git pull
+cd ..
+cd ..
+catkin_make
+```
