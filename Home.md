@@ -42,6 +42,7 @@ To update the driver, please follow the below instructions.
 
 ```
 cd catkin_ws/src/dobot_magician_driver
+git checkout master
 git pull
 cd ..
 cd ..
