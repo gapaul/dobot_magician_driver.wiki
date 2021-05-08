@@ -183,12 +183,23 @@ pause(2); %Allow some time for MATLAB to start the subscriber
 currentToolState = toolStateSubscriber.LatestMessage.Data;
 ```
 
-### Set tool state
+### Set tool state (set suction cup)
 
 ```
 % Turn on the tool
 [toolStatePub, toolStateMsg] = rospublisher('/dobot_magician/target_tool_state');
-toolStateMsg.Data = true; 
+toolStateMsg.Data = [1]; % Send 1 for on and 0 for off 
+send(toolStatePub,toolStateMsg);
+```
+
+### Set tool state (set gripper)
+
+The gripper end effector takes in 2 numbers. The first one is the state of the pump, 0 for off and 1 for on; and the second number is the state of the gripper, 0 for opening and 1 for closing.
+
+```
+% Turn on the tool
+[toolStatePub, toolStateMsg] = rospublisher('/dobot_magician/target_tool_state');
+toolStateMsg.Data = [1 0];
 send(toolStatePub,toolStateMsg);
 ```
 **Note: this command would only work if you have the default end effector of the roobt attached properly with the vacuum connected.**
