@@ -75,7 +75,7 @@ cd dobot_magician_driver/
 git checkout devel
 ```
 ```
-cd..
+cd ..
 ```
 ```
 catkin_make -j1
