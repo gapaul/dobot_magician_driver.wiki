@@ -55,31 +55,33 @@ Login using user name *Ubuntu User* and password *ubuntu*
 1. Open lxterminal
 2. Install libserial
 ```
-sudo apt install libserial-dev
-
-```
-3.Install dobot package
-```
-sudo apt-get update && sudo apt-get upgrade
+sudo apt install g++ git autogen autoconf build-essential cmake graphviz \
+                 libboost-dev libboost-test-dev libgtest-dev libtool \
+                 python3-sip-dev doxygen python3-sphinx pkg-config \
+                 python3-sphinx-rtd-theme
 ```
 ```
+git clone https://github.com/crayzeewulf/libserial
+cd libserial
+sudo ./compile.sh
+cd build
+sudo make install
+```
+```
+sudo apt install libserialport0
+```
+```
+cd
 cd ~/catkin_ws/src
 ```
 ```
 git clone https://github.com/gapaul/dobot_magician_driver.git
 ```
 ```
-cd dobot_magician_driver/
+cd ..
 ```
 ```
-git checkout devel
-```
-```
-cd..
-```
-```
-catkin_make -j1
-
+catkin_make 
 ```
 ```
 source devel/setup.bash
