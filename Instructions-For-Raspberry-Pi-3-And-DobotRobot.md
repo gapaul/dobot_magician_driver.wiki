@@ -52,9 +52,9 @@ Login using user name *Ubuntu User* and password *ubuntu*
 
 ## Installing drivers and ros packages to raspberry pi
 NOTE: If at any point the Pi freezes (as in you cannot move the mouse on the screen and the commands are stuck) then pull the power cord out and plug it in again. The problem is that the Pi ran out of RAM. This can happen if the internet browser is open while you are trying to build. 
-```
+
 1. Open lxterminal
-2. Upgrade apt-get then Install libserial
+2. Install libserial
 ```
 sudo apt install g++ git autogen autoconf build-essential cmake graphviz \
                  libboost-dev libboost-test-dev libgtest-dev libtool \
@@ -134,6 +134,11 @@ export ROS_MASTER_URI=http://10.42.0.1:11311
 7. In ssh terminal type
 ```
 roslaunch dobot_magician_driver dobot_magician.launch
+```
+
+If you are running into problems with your USB connection, either because of system permission, or LibSerial unable open the usb connection, you may want to try this command WITH YOUR USB CABLE CONNECTED:
+```
+sudo chown ubuntu /dev/ttyUSB0
 ```
 
 
