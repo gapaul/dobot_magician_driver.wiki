@@ -55,10 +55,10 @@ Login using user name *Ubuntu User* and password *ubuntu*
 1. Open lxterminal
 2. Upgrade apt-get then Install libserial
 ```
-sudo apt install libserial-dev
-```
-```
 sudo apt-get update && sudo apt-get upgrade
+```
+```
+sudo apt install libserial-dev
 ```
 3.Install dobot package
 ```
