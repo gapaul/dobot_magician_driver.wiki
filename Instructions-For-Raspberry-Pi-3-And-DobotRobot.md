@@ -51,7 +51,8 @@ Login using user name *Ubuntu User* and password *ubuntu*
 ![https://scontent.fcbr1-1.fna.fbcdn.net/v/t1.15752-9/56400429_307961279901267_5503730977546960896_n.jpg?_nc_cat=111&_nc_ht=scontent.fcbr1-1.fna&oh=6b33c70f3fa37aa7ad52e6de8f21d372&oe=5D4594F0](media/2fdd5ba8180881aeff055d6f304b7f98.jpg)
 
 ## Installing drivers and ros packages to raspberry pi
-
+NOTE: If at any point the Pi freezes (as in you cannot move the mouse on the screen and the commands are stuck) then pull the power cord out and plug it in again. The problem is that the Pi ran out of RAM. This can happen if the internet browser is open which you are trying to build. 
+```
 1. Open lxterminal
 2. Upgrade apt-get then Install libserial
 ```
