@@ -53,8 +53,9 @@ Login using user name *Ubuntu User* and password *ubuntu*
 ## Installing drivers and ros packages to raspberry pi
 
 1. Open lxterminal
-2. Install libserial
+2. Upgrade apt-get then Install libserial
 ```
+<<<<<<< HEAD
 sudo apt install g++ git autogen autoconf build-essential cmake graphviz \
                  libboost-dev libboost-test-dev libgtest-dev libtool \
                  python3-sip-dev doxygen python3-sphinx pkg-config \
@@ -66,6 +67,16 @@ cd libserial
 sudo ./compile.sh
 cd build
 sudo make install
+=======
+sudo apt-get update && sudo apt-get upgrade
+```
+```
+sudo apt install libserial-dev
+```
+3.Install dobot package
+```
+cd ~/catkin_ws/src
+>>>>>>> 6bf86ffde295a66f932c56869a4ad043b54ac465
 ```
 ```
 sudo apt install libserialport0
