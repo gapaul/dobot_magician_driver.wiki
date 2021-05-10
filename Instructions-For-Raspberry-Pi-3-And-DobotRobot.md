@@ -53,15 +53,14 @@ Login using user name *Ubuntu User* and password *ubuntu*
 ## Installing drivers and ros packages to raspberry pi
 
 1. Open lxterminal
-2. Install libserial
+2. Upgrade apt-get then Install libserial
 ```
 sudo apt install libserial-dev
-
 ```
-3.Install dobot package
 ```
 sudo apt-get update && sudo apt-get upgrade
 ```
+3.Install dobot package
 ```
 cd ~/catkin_ws/src
 ```
