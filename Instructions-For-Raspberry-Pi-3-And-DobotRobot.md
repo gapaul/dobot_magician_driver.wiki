@@ -69,7 +69,7 @@ cd build
 sudo make install
 ```
 ```
-sudo apt install libserialport0
+sudo apt install -y libserialport0 libusb-1.0-0-dev
 ```
 ```
 cd
