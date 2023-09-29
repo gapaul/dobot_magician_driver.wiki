@@ -54,10 +54,12 @@ nano ~/.bashrc
 ```
 
 2. Scroll to the bottom of the script and add the following lines
-
+```
 export ROS_HOSTNAME=localhost
-
+```
+```
 export ROS_MASTER_URI=http://localhost:11311
+```
 
 3. Ctrl + x to exit
 
@@ -67,6 +69,7 @@ export ROS_MASTER_URI=http://localhost:11311
 ```
 source ~/.bashrc
 ```
+
 ## Launching ros packages
 ```
 roslaunch dobot_magician_driver dobot_magician.launch
