@@ -67,7 +67,6 @@ export ROS_MASTER_URI=http://localhost:11311
 ```
 source ~/.bashrc
 ```
-```
 ## Launching ros packages
 ```
 roslaunch dobot_magician_driver dobot_magician.launch
