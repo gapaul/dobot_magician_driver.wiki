@@ -114,7 +114,7 @@ export ROS_MASTER_URI=http://10.42.0.1:11311
 
 ## Connecting windows pc to raspberry pi via wifi
 
-1. Click on network icon keep note of the ubiquityrobot wifi name
+1. Click on network icon keep note of the ubiquityrobot wifi name (Use the Raspberry Pis labelled "S&C")
 
 2. On host windows computer connect to ubiquityrobot wifi connection with wifi
     password *robotseverywhere*
@@ -133,6 +133,11 @@ export ROS_MASTER_URI=http://10.42.0.1:11311
 
 7. In ssh terminal type
 ```
+cd ~/catkin_ws
+source ~/catkin_ws/devel/setup.bash
+export ROS_HOSTNAME=10.42.0.1
+export ROS_MASTER_URI=http://10.42.0.1:11311
+export ROS_IP=10.42.0.1
 roslaunch dobot_magician_driver dobot_magician.launch
 ```
 
